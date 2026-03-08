@@ -6,14 +6,14 @@ class TodoModel extends Todo {
   Map<String, dynamic> toMap() => {
     'id': id,
     'title': title,
-    'isCompleted': isCompleted,
+    'isCompleted': isCompleted ? 1 : 0,
   };
 
   factory TodoModel.fromMap(Map<String, dynamic> map) {
     return TodoModel(
       id: map['id'],
       title: map['title'],
-      isCompleted: map['isCompleted'],
+      isCompleted: map['isCompleted'] == 1,
     );
   }
 }

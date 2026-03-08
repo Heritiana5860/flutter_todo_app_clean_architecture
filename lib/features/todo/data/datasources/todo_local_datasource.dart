@@ -1,3 +1,4 @@
+import 'package:sqflite/sqflite.dart';
 import 'package:todo_clean_architecture/core/database/database_helper.dart';
 import 'package:todo_clean_architecture/features/todo/data/models/todo_model.dart';
 import 'package:todo_clean_architecture/features/todo/domain/entities/todo.dart';
@@ -16,7 +17,11 @@ class TodoLocalDatasource {
 
   Future<int> addTodo(TodoModel todo) async {
     final db = await dbHelper.database;
-    final data = await db.insert(DatabaseHelper.tableTodo, todo.toMap());
+    final data = await db.insert(
+      DatabaseHelper.tableTodo,
+      todo.toMap(),
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
 
     return data;
   }
